@@ -1,13 +1,102 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>frontend-ai</title>
+    <title>Prep AI</title>
+    <style>
+      .startup-loader {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        gap: 1rem;
+        background:
+          radial-gradient(ellipse at 50% 42%, rgb(37 34 47 / 70%), transparent 48%),
+          #0d1015;
+        color: #f5f6fa;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        text-align: center;
+      }
+
+      .startup-loader-mark {
+        display: grid;
+        width: 3.5rem;
+        height: 3.5rem;
+        place-items: center;
+        border: 1px solid rgb(240 24 105 / 40%);
+        border-radius: 1.1rem;
+        background: #30152a;
+        color: #f02070;
+        font-size: 1.8rem;
+        animation: startup-pulse 1.4s ease-in-out infinite;
+      }
+
+      .startup-loader-text {
+        color: #a4a9b5;
+        font-size: 0.85rem;
+        letter-spacing: 0.02em;
+      }
+
+      .startup-loader-text strong {
+        display: block;
+        margin-bottom: 0.35rem;
+        color: #f5f6fa;
+        font-size: 1.15rem;
+        letter-spacing: -0.04em;
+      }
+
+      .startup-loader-track {
+        width: 8rem;
+        height: 2px;
+        overflow: hidden;
+        border-radius: 2px;
+        background: #2a303b;
+      }
+
+      .startup-loader-track::after {
+        display: block;
+        width: 45%;
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, #e90058, #bd6be8);
+        content: "";
+        animation: startup-progress 1.2s ease-in-out infinite;
+      }
+
+      @keyframes startup-pulse {
+        50% { transform: scale(1.06); box-shadow: 0 0 32px rgb(233 0 88 / 22%); }
+      }
+
+      @keyframes startup-progress {
+        from { transform: translateX(-110%); }
+        to { transform: translateX(230%); }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .startup-loader-mark,
+        .startup-loader-track::after {
+          animation: none;
+        }
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <main class="startup-loader" role="status" aria-live="polite">
+        <span class="startup-loader-mark" aria-hidden="true">✦</span>
+        <p class="startup-loader-text">
+          <strong>Prepwise</strong>
+          Getting your workspace ready
+        </p>
+        <span class="startup-loader-track" aria-hidden="true"></span>
+      </main>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
