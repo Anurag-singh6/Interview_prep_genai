@@ -35,6 +35,15 @@ main{
             padding-block: 0.75rem;
             border-radius: 0.75rem;
         }
+
+        input[aria-invalid="true"] {
+            outline: 1px solid #c1034d;
+        }
+
+        .field-error {
+            color: #c1034d;
+            font-size: 0.875rem;
+        }
     }
     a{
         color: #c1034d;
