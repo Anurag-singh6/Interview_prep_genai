@@ -22,7 +22,7 @@ const Login = () => {
 
     const authenticatedUser = await handleLogin({ email: email.trim(), password });
     if (authenticatedUser) {
-      navigate("/home");
+      navigate("/");
     }
   };
   if (loading) {
