@@ -4,7 +4,7 @@ const connectDB = require("./src/config/database");
 // const {resume, selfDescription, jobDescription} = require("./src/services/temp")
 // const genrateinterviewReport = require("./src/services/ai.service");
 
-app.listen(process.env.BACKEND_URI, () => {
+app.listen(() => {
   console.log("Server running.");
 });
 
