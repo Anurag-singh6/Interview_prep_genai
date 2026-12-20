@@ -26,7 +26,7 @@ const Register = () => {
     if (Object.values(nextErrors).some(Boolean)) return;
 
     await handleRegister({ username: username.trim(), email: email.trim(), password });
-    navigate("/");
+    navigate("/home");
   };
   if (loading) {
     return (
