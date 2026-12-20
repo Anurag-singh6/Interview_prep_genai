@@ -8,7 +8,7 @@ import NotFound from "./features/not-found/pages/NotFound";
 
 export const router = createBrowserRouter([
   {
-    path: "/login",
+    path: "/",
     element: <Login />,
   },
   {
@@ -16,7 +16,7 @@ export const router = createBrowserRouter([
     element: <Register />,
   },
   {
-    path: "/",
+    path: "/home",
     element: (
       <Protected>
         <HomePage />
